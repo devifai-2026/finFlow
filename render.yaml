@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: finflow-server
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 30d
+      - key: MONGODB_URI
+        sync: false
+      - key: SINGLE_USER_NAME
+        sync: false
+      - key: SINGLE_USER_PASSWORD
+        sync: false
